@@ -1,4 +1,5 @@
 import '@/styles/globals.css'
+import '@/styles/portfolio.css'
 import { SessionProvider } from 'next-auth/react'
 import { NextSeo } from 'next-seo'
 
@@ -6,25 +7,25 @@ export default function App({ Component, pageProps: { session, ...pageProps } })
   return (
     <main>
       <NextSeo
-        title="TopJatt"
-        description='An inside view of the mind of a pro trader!'
+        title="Akamjot Kanwar — Math Student &amp; Trader"
+        description='Akamjot Kanwar — mathematics student at the University of Toronto, software engineer, and futures trader.'
         canonical='https://www.topjatt.com/'
         openGraph={{
-          url: 'https://www.topjatt.xyz/',
+          url: 'https://www.topjatt.com/',
           title:
-            "TopJatt - Home",
+            "Akamjot Kanwar — Math Student &amp; Trader",
           description:
-            'An inside view of the mind of a pro trader!',
+            'Mathematics, markets, and code.',
           images: [
             {
               url: '/icon.png',
               width: 500,
               height: 500,
-              alt: 'TopJatt Logo',
+              alt: 'Akamjot Kanwar',
               type: 'image/png'
             }
           ],
-          siteName: 'TopJatt'
+          siteName: 'Akamjot Kanwar'
         }}
       />
       <SessionProvider session={session}>

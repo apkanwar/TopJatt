@@ -1,0 +1,119 @@
+/* Portfolio design system — ported from Home.dc.html (Claude Design) */
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --img-bg: #f1f1f0;
+  --fg: #0b0b0c;
+  --fg-2: rgba(10, 10, 10, .65);
+  --fg-3: rgba(10, 10, 10, .5);
+  --border: rgba(10, 10, 10, .1);
+  --border-2: rgba(10, 10, 10, .14);
+  --accent: #4f46e5;
+  --accent-weak: rgba(79, 70, 229, .4);
+  --btn-bg: #0b0b0c;
+  --btn-fg: #ffffff;
+  --sel-bg: #111;
+  --sel-fg: #fff;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0c;
+  --surface: #151517;
+  --surface-2: #17171a;
+  --img-bg: #1e1e22;
+  --fg: #f5f5f6;
+  --fg-2: rgba(255, 255, 255, .66);
+  --fg-3: rgba(255, 255, 255, .46);
+  --border: rgba(255, 255, 255, .12);
+  --border-2: rgba(255, 255, 255, .2);
+  --accent: #8b85ff;
+  --accent-weak: rgba(139, 133, 255, .45);
+  --btn-bg: #f5f5f6;
+  --btn-fg: #0b0b0c;
+  --sel-bg: #8b85ff;
+  --sel-fg: #0b0b0c;
+}
+
+/* Scope the portfolio look to pages that opt in via .pf-root so the
+   legacy orange-themed pages (trades, achievements, admin…) are untouched. */
+.pf-root {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background .45s ease, color .45s ease;
+}
+
+.pf-root ::selection { background: var(--sel-bg); color: var(--sel-fg); }
+.pf-root a { color: var(--accent); text-decoration: none; }
+.pf-root a:hover { opacity: .82; }
+
+@keyframes pf-fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes pf-fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pf-popIn { from { opacity: 0; transform: scale(.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes pf-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes pf-letterUp { from { transform: translateY(115%); } to { transform: translateY(0); } }
+@keyframes pf-barSlide { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes pf-fadeUp2 { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pf-curtainUp { 0%, 60% { transform: translateY(0); } 100% { transform: translateY(-101%); } }
+@keyframes pf-slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* Hover helpers (inline styles can't express :hover) */
+.pf-theme-btn { transition: transform .35s cubic-bezier(.22,.61,.36,1), background .45s ease, color .45s ease; }
+.pf-theme-btn:hover { transform: rotate(-10deg) scale(1.12); }
+
+.pf-navlink { transition: color .2s; }
+.pf-navlink:hover { color: var(--fg) !important; opacity: 1; }
+
+.pf-contact-btn { transition: opacity .2s; }
+.pf-contact-btn:hover { opacity: .85; }
+
+.pf-menu-item { transition: background .2s; }
+.pf-menu-item:hover { background: var(--surface-2); opacity: 1; }
+
+.pf-scroll-cue { transition: color .2s; }
+.pf-scroll-cue:hover { color: var(--accent); opacity: 1; }
+
+.pf-hobby { transition: transform .28s cubic-bezier(.22,.61,.36,1), border-color .28s, box-shadow .28s; }
+.pf-hobby:hover { border-color: var(--accent-weak); transform: translateY(-3px); box-shadow: 0 16px 34px -24px rgba(0,0,0,.4); }
+
+.pf-close { transition: border-color .2s, color .2s; }
+.pf-close:hover { border-color: var(--fg); opacity: 1; }
+
+.pf-totop { transition: border-color .2s, color .2s; }
+.pf-totop:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+
+/* Contact form controls */
+.pf-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 12px 14px;
+  font: 400 15px 'Hanken Grotesk', sans-serif;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  box-sizing: border-box;
+}
+.pf-input::placeholder { color: var(--fg-3); }
+.pf-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak); }
+textarea.pf-input { resize: vertical; min-height: 140px; }
+
+.pf-submit {
+  border: none;
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  padding: 12px 26px;
+  font: 600 15px 'Schibsted Grotesk', sans-serif;
+  cursor: pointer;
+  transition: opacity .2s, transform .28s cubic-bezier(.22,.61,.36,1);
+}
+.pf-submit:hover { opacity: .88; transform: translateY(-2px); }
+.pf-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
